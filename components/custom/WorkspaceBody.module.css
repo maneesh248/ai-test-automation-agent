@@ -1,0 +1,50 @@
+/* WorkspaceBody.module.css */
+
+/* Wrapper container for the whole workspace body */
+.container {
+  padding: 1rem;
+  margin: 0 auto;
+  max-width: 1200px; /* keep content centered on large screens */
+}
+
+/* Header row with space-between layout */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Card container tweaks: ensure consistent border radius and shadow */
+.card {
+  background: var(--card-bg, #fff);
+  border-radius: 0.75rem; /* rounded-lg equivalent */
+  border: 1px solid var(--border-color, #e2e8f0);
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin-bottom: 1.5rem;
+}
+
+/* Inner card that holds EmptyWorkspace – a bit larger spacing */
+.contentCard {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  padding: 1.5rem;
+}
+
+/* Button styling – ensure it aligns nicely on desktop */
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary, #2563eb);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.addButton:hover {
+  background-color: var(--primary-dark, #1e40af);
+}

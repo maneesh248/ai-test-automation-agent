@@ -14,8 +14,8 @@ export default function Provider({
 }: Readonly<{ children: React.ReactNode }>) {
 
     const { user, isLoaded } = useUser(); // client‑side user data
-    const [ready, setReady] = useState(false);
-    const [userDetail, setUserDetail] = useState(null);
+    const [userDetail, setUserDetail] = useState<any>(null);
+
     useEffect(() => {
         // Wait until Clerk has finished loading the user state
         if (!isLoaded) return;
@@ -38,8 +38,13 @@ export default function Provider({
 
             try {
                 const result = await axios.post("/api/users", payload);
-                console.log(" User created", result.data);
-                setReady(true);
+                // API returns either an array (new user) or an object (existing user)
+                // Normalise to always have a single user object
+                const dbUser = Array.isArray(result.data)
+                    ? result.data[0]
+                    : result.data;
+                console.log("User synced:", dbUser);
+                setUserDetail(dbUser);
             } catch (err) {
                 console.error("Provider failed", err);
             }
@@ -48,7 +53,7 @@ export default function Provider({
 
     // Optionally render a loading UI while !ready or !isLoaded
     return (
-        <UserDetailsContext.Provider value={{ user: user ?? null, details: userDetail }}>
+        <UserDetailsContext.Provider value={{ user: user ?? null, details: userDetail, setDetails: setUserDetail }}>
             {children}
         </UserDetailsContext.Provider>
     );

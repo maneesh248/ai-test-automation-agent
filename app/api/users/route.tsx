@@ -22,7 +22,7 @@ export async function POST(req: Request) {
       .insert(users)
       .values({ name, email })
       .returning();
-    return new Response(JSON.stringify(inserted), {
+    return new Response(JSON.stringify(inserted[0]), {
       status: 201,
       headers: { "Content-Type": "application/json" },
     });

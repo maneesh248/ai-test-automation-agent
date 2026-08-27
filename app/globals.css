@@ -131,3 +131,22 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Simple layout helpers */
+.container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Card helper for consistent spacing */
+.card {
+  @apply bg-card p-4 rounded-lg border border-border;
+}
+
+/* Page header spacing */
+.page-header {
+  @apply py-6;
+}
