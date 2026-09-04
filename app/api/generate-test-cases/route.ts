@@ -4,8 +4,8 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 import { db } from "@/db";
 import { cookies } from "next/headers";
-import { TestCasesTable, users } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { TestCasesTable } from "@/db/schema";
+
 
 let aiInstance: GoogleGenAI | null = null;
 
@@ -173,17 +173,7 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // Check user credits
-        const [user] = await db.select().from(users).where(eq(users.id, Number(userId)));
-        if (!user) {
-            return NextResponse.json({ error: "User not found" }, { status: 404 });
-        }
-        if (user.credits < 100) {
-            return NextResponse.json(
-                { error: "Insufficient credits to generate test cases. Required: 100 credits." },
-                { status: 402 } // Payment Required
-            );
-        }
+
 
         // 1. Get repo tree
         const repoFiles = await getRepoTree({
@@ -266,7 +256,7 @@ Important rules:
 `;
 
         const response = await getAI().models.generateContent({
-            model: "gemini-3.5-flash-lite",
+            model: process.env.GEMINI_MODEL || "gemini-3.6-flash",
             contents: prompt,
             config: {
                 responseMimeType: "application/json",
@@ -366,16 +356,11 @@ Important rules:
             )
             .returning();
 
-        // 6. Deduct 100 credits
-        const newCredits = user.credits - 100;
-        await db.update(users).set({ credits: newCredits }).where(eq(users.id, Number(userId)));
-
         return NextResponse.json({
             success: true,
             message: "Test cases generated successfully",
             count: insertedTestCases.length,
             testCases: insertedTestCases,
-            credits: newCredits,
         });
     } catch (error: any) {
         console.error("Generate test cases error:", error);

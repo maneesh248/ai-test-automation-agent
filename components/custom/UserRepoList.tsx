@@ -103,6 +103,7 @@ function UserRepoList({ repoList, setReload }: props) {
         // Implement the logic to fetch test cases for the selected repository and display them in a user-friendly format
         setTestCaseLoading(true);
         setTestCases([]);
+        setStatusData({ totalTests: 0, passedTests: 0, failedTests: 0, passRate: 0 });
         const result = await axios.get(`/api/test-cases?repoId=${repoId}`);
         console.log(result.data);
         const userTestCases = result.data as TestCase[];

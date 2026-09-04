@@ -21,17 +21,7 @@ export async function GET(req: NextRequest) {
     const clientSecret = (process.env.GITHUB_CLIENT_SECRET || '').trim();
     const redirectUri = (process.env.GITHUB_REDIRECT_URI || '').trim();
 
-    console.log('GitHub env values', {
-        clientIdLength: clientId.length,
-        clientSecretLength: clientSecret.length,
-        redirectUriLength: redirectUri.length,
-    });
-    console.log('GitHub token exchange request', {
-        client_id: process.env.GITHUB_CLIENT_ID,
-        client_secret: process.env.GITHUB_CLIENT_SECRET ? '[REDACTED]' : undefined,
-        code,
-        redirect_uri: process.env.GITHUB_REDIRECT_URI,
-    });
+
     const tokenRes = await fetch(
         "https://github.com/login/oauth/access_token",
         {
@@ -48,16 +38,11 @@ export async function GET(req: NextRequest) {
             }),
         }
     );
-    console.log('GitHub token exchange HTTP status', tokenRes.status);
     const rawBody = await tokenRes.text();
-    console.log('GitHub token exchange raw response body', rawBody);
 
     // If the call itself fails, bail out with an error redirect
     if (!tokenRes.ok) {
-        console.error('GitHub token exchange failed', {
-            status: tokenRes.status,
-            body: rawBody,
-        });
+        console.error('GitHub token exchange failed with status', tokenRes.status);
         return NextResponse.redirect(
             new URL(
                 `/workspace?error=token_exchange_failed&status=${tokenRes.status}`,

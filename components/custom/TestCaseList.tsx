@@ -76,7 +76,7 @@ function TestCaseList({ testCases, onReload, repository }: TestCaseListProps) {
                                             <XCircle className="h-3 w-3" /> Failed
                                         </span>
                                     )}
-                                    {tc.status === 'running' || runningId === tc.id && (
+                                    {(tc.status === 'running' || runningId === tc.id) && (
                                         <span className="flex items-center gap-1 px-2 py-0.5 text-xs rounded-full bg-yellow-50 dark:bg-yellow-950/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800/30 animate-pulse">
                                             <Loader2 className="h-3 w-3 animate-spin" /> Running
                                         </span>
