@@ -6,6 +6,8 @@ import { db } from "@/db";
 import { cookies } from "next/headers";
 import { TestCasesTable } from "@/db/schema";
 
+export const maxDuration = 60;
+
 
 let aiInstance: GoogleGenAI | null = null;
 

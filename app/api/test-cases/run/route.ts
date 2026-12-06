@@ -7,6 +7,8 @@ import { cookies } from "next/headers";
 import { Browserbase } from "@browserbasehq/sdk";
 import { chromium } from "playwright-core";
 
+export const maxDuration = 60;
+
 let aiInstance: GoogleGenAI | null = null;
 let bbInstance: Browserbase | null = null;
 
@@ -279,8 +281,12 @@ Rules for your code:
 
         try {
             // 4. Create Browserbase Session
+            const browserbaseProjectId = process.env.BROWSERBASE_PROJECT_ID;
+            if (!browserbaseProjectId) {
+                throw new Error("BROWSERBASE_PROJECT_ID is not configured");
+            }
             session = await getBB().sessions.create({
-                projectId: process.env.BROWSERBASE_PROJECT_ID!,
+                projectId: browserbaseProjectId,
             });
 
             logs.push(`[SYSTEM] Browserbase session created successfully with ID: ${session.id}`);
