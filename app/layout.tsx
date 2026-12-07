@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider publishableKey="pk_test_cHJlc2VudC11cmNoaW4tODMuY2xlcmsuYWNjb3VudHMuZGV2JA">
       <html lang="en">
         <body>
           <Provider>

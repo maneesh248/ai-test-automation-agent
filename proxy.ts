@@ -4,7 +4,7 @@ const isProtectedRoute = createRouteMatcher(['/workspace(.*)']);
 
 export default clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) await auth.protect()
-})
+}, { publishableKey: "pk_test_cHJlc2VudC11cmNoaW4tODMuY2xlcmsuYWNjb3VudHMuZGV2JA" })
 
 export const config = {
   matcher: [
